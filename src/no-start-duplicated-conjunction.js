@@ -1,9 +1,7 @@
 // LICENSE : MIT
 "use strict";
 import { RuleHelper, IgnoreNodeManager } from "textlint-rule-helper";
-import ObjectAssign from "object-assign";
-
-const { splitAST, SentenceSplitterSyntax } = require("sentence-splitter");
+import { splitAST, SentenceSplitterSyntax } from "sentence-splitter";
 
 const defaultOptions = {
     interval: 2
@@ -28,7 +26,7 @@ function getFirstPhrase(node) {
 }
 
 module.exports = function(context, options = {}) {
-    options = ObjectAssign({}, defaultOptions, options);
+    options = Object.assign({}, defaultOptions, options);
     const helper = new RuleHelper(context);
     const ignoreNodeManager = new IgnoreNodeManager();
     const { Syntax, getSource, report, RuleError } = context;

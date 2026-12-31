@@ -48,7 +48,6 @@
     "textlint-tester": "^4.0.1"
   },
   "dependencies": {
-    "object-assign": "^4.0.1",
     "sentence-splitter": "^5.1.2",
     "textlint-rule-helper": "^2.0.0"
   },
