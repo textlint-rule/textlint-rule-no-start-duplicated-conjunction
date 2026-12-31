@@ -1,10 +1,7 @@
 // LICENSE : MIT
 "use strict";
 import { RuleHelper, IgnoreNodeManager } from "textlint-rule-helper";
-import ObjectAssign from "object-assign";
-
-const splitAST = require("sentence-splitter").splitAST;
-const SentenceSyntax = require("sentence-splitter").Syntax;
+import { splitAST, SentenceSplitterSyntax } from "sentence-splitter";
 
 const defaultOptions = {
     interval: 2
@@ -29,7 +26,7 @@ function getFirstPhrase(node) {
 }
 
 module.exports = function(context, options = {}) {
-    options = ObjectAssign({}, defaultOptions, options);
+    options = Object.assign({}, defaultOptions, options);
     const helper = new RuleHelper(context);
     const ignoreNodeManager = new IgnoreNodeManager();
     const { Syntax, getSource, report, RuleError } = context;
@@ -65,7 +62,7 @@ module.exports = function(context, options = {}) {
             }
             ignoreNodeManager.ignoreChildrenByTypes(node, ignoreTypes);
             const sentences = splitAST(node).children.filter(sentence => {
-                return sentence.type === SentenceSyntax.Sentence;
+                return sentence.type === SentenceSplitterSyntax.Sentence;
             });
             sentences.forEach(sentence => {
                 const firstChild = sentence.children[0];

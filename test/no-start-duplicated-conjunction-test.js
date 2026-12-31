@@ -118,7 +118,7 @@ But, Ais C.
                 {
                     message: `Don't repeat "ルールは" in 2 phrases`,
                     line: 3,
-                    column: 1
+                    column: 3
                 }
             ]
         },
