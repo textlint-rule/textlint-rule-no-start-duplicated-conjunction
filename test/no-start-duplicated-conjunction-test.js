@@ -68,13 +68,12 @@ This is Sentence.
                 interval: 2
             }
         },
-        // allowList: true
+        // allowList is true by default
         {
             text: `
 - However, A is good.
 - However, A is great.
-`,
-            options: { allowList: true }
+`
         },
         {
             text: `
@@ -85,8 +84,7 @@ This is Sentence.
 - There is no restriction of the number of paths.
 
     For example, B is allowed.
-`,
-            options: { allowList: true }
+`
         },
         {
             text: `
@@ -96,35 +94,33 @@ However, A is good.
     - However, C is good.
 
 However, D is good.
-`,
-            options: { allowList: true }
+`
         }
     ],
     invalid: [
-        // allowList is false by default
+        // allowList: false reports sentences in different list items
         {
             text: `
 - However, A is good.
 - However, A is great.
 `,
+            options: { allowList: false },
             errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 3, column: 3 }]
         },
-        // allowList: true still reports sentences in the same list item
+        // allowList still reports sentences in the same list item
         {
             text: `
 - However, A is good. However, A is great.
 `,
-            options: { allowList: true },
             errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 2, column: 23 }]
         },
-        // allowList: true still reports sentences outside of lists
+        // allowList still reports sentences outside of lists
         {
             text: `
 However, A is good.
 
 However, A is great.
 `,
-            options: { allowList: true },
             errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 4, column: 1 }]
         },
         // single match
@@ -171,6 +167,7 @@ But, Ais C.
             text: `
 - ルールは、contextを受け取る以外は本体の実装の詳細を知らなくて良い
 - ルールは、設定値などがJavaScriptで表現でき、npmで共有できる作りになっている`,
+            options: { allowList: false },
             errors: [
                 {
                     message: `Don't repeat "ルールは" in 2 phrases`,

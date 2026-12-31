@@ -6,7 +6,7 @@ import { splitAST, SentenceSplitterSyntax } from "sentence-splitter";
 const defaultOptions = {
     interval: 2,
     // If it is `true`, does not compare sentences between different list items
-    allowList: false
+    allowList: true
 };
 const PointingPattern = /[、,]/;
 

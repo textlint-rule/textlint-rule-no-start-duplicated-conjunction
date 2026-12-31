@@ -18,7 +18,7 @@
     "rules": {
         "no-start-duplicated-conjunction": {
             "interval" : 2, // interval of sentences
-            "allowList": false // if it is true, allow to repeat between list items
+            "allowList": true // allow to repeat between list items
         }
     }
 }
@@ -37,15 +37,16 @@ This rule report Error => "don't repeat "But" in 2 phrases"
 
 ### `allowList`
 
-By default, this rule also compares sentences in different list items.
+By default, each list item is checked separately, and this is no error.
 
 ```markdown
 - For example, A is ~.
 - For example, B is ~.
 ```
 
-With `"allowList": true`, each list item is checked separately, and this is no error.
 Sentences in the same list item are still compared.
+
+With `"allowList": false`, this rule also compares sentences in different list items, and reports the above.
 
 ### Exception
 
