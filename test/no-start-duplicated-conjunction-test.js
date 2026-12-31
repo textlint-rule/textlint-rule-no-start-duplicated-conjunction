@@ -68,13 +68,7 @@ This is Sentence.
                 interval: 2
             }
         },
-        // allowList is true by default
-        {
-            text: `
-- However, A is good.
-- However, A is great.
-`
-        },
+        // Sentences in different list items are not connected
         {
             text: `
 - A zoom path is nested 10 levels or deeper.
@@ -88,40 +82,73 @@ This is Sentence.
         },
         {
             text: `
+- A is good. So, use A.
+- B is great. So, use B.
+`
+        },
+        // Items of different lists are not connected
+        {
+            text: `
+- A
+    - So, use A.
+- B
+    - So, use B.
+`
+        },
+        // A list and the text around it are not connected
+        {
+            text: `
 However, A is good.
 
 - However, B is good.
-    - However, C is good.
 
-However, D is good.
+However, C is good.
 `
-        }
-    ],
-    invalid: [
-        // allowList: false reports sentences in different list items
+        },
+        // allowList: true
         {
             text: `
 - However, A is good.
 - However, A is great.
 `,
-            options: { allowList: false },
+            options: { allowList: true }
+        }
+    ],
+    invalid: [
+        // The beginnings of list items
+        {
+            text: `
+- However, A is good.
+- However, A is great.
+`,
             errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 3, column: 3 }]
         },
-        // allowList still reports sentences in the same list item
+        // Other sentences and nested lists do not count as the beginning of an item
+        {
+            text: `
+- However, A is good. This is A. This is A.
+    - A1
+    - A2
+- However, B is good.
+`,
+            errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 5, column: 3 }]
+        },
+        // Sentences in the same list item
         {
             text: `
 - However, A is good. However, A is great.
 `,
+            options: { allowList: true },
             errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 2, column: 23 }]
         },
-        // allowList still reports sentences outside of lists
         {
             text: `
-However, A is good.
+- However, A is good.
 
-However, A is great.
+    However, A is great.
 `,
-            errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 4, column: 1 }]
+            options: { allowList: true },
+            errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 4, column: 5 }]
         },
         // single match
         {
@@ -167,7 +194,6 @@ But, Ais C.
             text: `
 - ルールは、contextを受け取る以外は本体の実装の詳細を知らなくて良い
 - ルールは、設定値などがJavaScriptで表現でき、npmで共有できる作りになっている`,
-            options: { allowList: false },
             errors: [
                 {
                     message: `Don't repeat "ルールは" in 2 phrases`,
