@@ -4,7 +4,9 @@ import { RuleHelper, IgnoreNodeManager } from "textlint-rule-helper";
 import { splitAST, SentenceSplitterSyntax } from "sentence-splitter";
 
 const defaultOptions = {
-    interval: 2
+    interval: 2,
+    // If it is `true`, does not compare sentences between different list items
+    allowList: false
 };
 const PointingPattern = /[、,]/;
 
@@ -46,6 +48,17 @@ module.exports = function (context, options = {}) {
         },
         [Syntax.HorizontalRule]() {
             previousPhases = [];
+        },
+        // reset count between list items, and between a list and the text around it
+        [Syntax.ListItem]() {
+            if (options.allowList) {
+                previousPhases = [];
+            }
+        },
+        [Syntax.ListItemExit]() {
+            if (options.allowList) {
+                previousPhases = [];
+            }
         },
         [Syntax.Paragraph](node) {
             // FIXME: linkReference should be defined in TxtAST.

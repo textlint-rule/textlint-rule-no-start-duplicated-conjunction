@@ -67,9 +67,66 @@ This is Sentence.
             options: {
                 interval: 2
             }
+        },
+        // allowList: true
+        {
+            text: `
+- However, A is good.
+- However, A is great.
+`,
+            options: { allowList: true }
+        },
+        {
+            text: `
+- A zoom path is nested 10 levels or deeper.
+
+    For example, A returns an error.
+
+- There is no restriction of the number of paths.
+
+    For example, B is allowed.
+`,
+            options: { allowList: true }
+        },
+        {
+            text: `
+However, A is good.
+
+- However, B is good.
+    - However, C is good.
+
+However, D is good.
+`,
+            options: { allowList: true }
         }
     ],
     invalid: [
+        // allowList is false by default
+        {
+            text: `
+- However, A is good.
+- However, A is great.
+`,
+            errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 3, column: 3 }]
+        },
+        // allowList: true still reports sentences in the same list item
+        {
+            text: `
+- However, A is good. However, A is great.
+`,
+            options: { allowList: true },
+            errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 2, column: 23 }]
+        },
+        // allowList: true still reports sentences outside of lists
+        {
+            text: `
+However, A is good.
+
+However, A is great.
+`,
+            options: { allowList: true },
+            errors: [{ message: `Don't repeat "However" in 2 phrases`, line: 4, column: 1 }]
+        },
         // single match
         {
             text: `
