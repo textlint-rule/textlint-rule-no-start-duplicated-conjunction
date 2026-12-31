@@ -17,7 +17,8 @@
 {
     "rules": {
         "no-start-duplicated-conjunction": {
-            "interval" : 2 // interval of sentences
+            "interval" : 2, // interval of sentences
+            "allowList": false // if it is true, allow list items to start with the same phrase
         }
     }
 }
@@ -33,6 +34,25 @@ But, A is ~.
 (interval<=2)
 
 This rule report Error => "don't repeat "But" in 2 phrases"
+
+### List
+
+The beginnings of the items in a list are compared with each other.
+
+```markdown
+- But, A is ~.
+- But, B is ~.
+```
+
+This rule reports the second item.
+If you want to allow it, set `"allowList": true`.
+
+The other sentences are compared only in the same list item. This is no error:
+
+```markdown
+- A is ~. For example, ~.
+- B is ~. For example, ~.
+```
 
 ### Exception
 
