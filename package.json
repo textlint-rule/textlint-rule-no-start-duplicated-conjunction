@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "object-assign": "^4.0.1",
-    "sentence-splitter": "^3.0.6",
+    "sentence-splitter": "^5.1.2",
     "textlint-rule-helper": "^2.0.0"
   },
   "prettier": {

@@ -3,8 +3,7 @@
 import { RuleHelper, IgnoreNodeManager } from "textlint-rule-helper";
 import ObjectAssign from "object-assign";
 
-const splitAST = require("sentence-splitter").splitAST;
-const SentenceSyntax = require("sentence-splitter").Syntax;
+const { splitAST, SentenceSplitterSyntax } = require("sentence-splitter");
 
 const defaultOptions = {
     interval: 2
@@ -65,7 +64,7 @@ module.exports = function(context, options = {}) {
             }
             ignoreNodeManager.ignoreChildrenByTypes(node, ignoreTypes);
             const sentences = splitAST(node).children.filter(sentence => {
-                return sentence.type === SentenceSyntax.Sentence;
+                return sentence.type === SentenceSplitterSyntax.Sentence;
             });
             sentences.forEach(sentence => {
                 const firstChild = sentence.children[0];
