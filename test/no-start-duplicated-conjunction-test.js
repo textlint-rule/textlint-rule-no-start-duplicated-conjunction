@@ -1,10 +1,10 @@
 // LICENSE : MIT
 "use strict";
 import rule from "../src/no-start-duplicated-conjunction";
+import TextLintTester from "textlint-tester";
+import fs from "node:fs";
 
-const TextLintTester = require("textlint-tester");
 const tester = new TextLintTester();
-const fs = require("fs");
 tester.run("no-start-duplicated-conjunction", rule, {
     valid: [
         `

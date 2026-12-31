@@ -1,4 +1,4 @@
-# textlint-rule-no-start-duplicated-conjunction [![Build Status](https://travis-ci.org/textlint-rule/textlint-rule-no-start-duplicated-conjunction.svg?branch=master)](https://travis-ci.org/textlint-rule/textlint-rule-no-start-duplicated-conjunction)
+# textlint-rule-no-start-duplicated-conjunction [![Actions Status: test](https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction/workflows/test/badge.svg)](https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction/actions?query=workflow%3A"test")
 
 [textlint](https://github.com/textlint-rule/textlint "textlint") rule that check no start with duplicated conjunction.
 
@@ -49,7 +49,8 @@ No error
 
 ## Tests
 
-    npm test
+    pnpm install
+    pnpm test
 
 ## Contributing
 
