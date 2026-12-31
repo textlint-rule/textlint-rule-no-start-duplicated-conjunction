@@ -13,6 +13,7 @@
   },
   "version": "2.0.2",
   "description": "textlint rule that check no start with duplicated conjunction.",
+  "type": "commonjs",
   "main": "lib/no-start-duplicated-conjunction.js",
   "files": [
     "lib",
@@ -22,43 +23,35 @@
     "test": "test"
   },
   "scripts": {
-    "build": "NODE_ENV=production babel src --out-dir lib --source-maps",
-    "watch": "babel src --out-dir lib --watch --source-maps",
-    "prepublish": "npm run --if-present build",
-    "test": "mocha",
-    "prettier": "prettier --write \"**/*.{js,jsx,ts,tsx,css}\"",
-    "precommit": "lint-staged",
-    "postcommit": "git reset"
+    "build": "textlint-scripts build",
+    "watch": "textlint-scripts build --watch",
+    "test": "textlint-scripts test",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css}\"",
+    "prepare": "git config --local core.hooksPath .githooks",
+    "prepack": "pnpm run build"
   },
   "keywords": [
     "textlint"
   ],
   "devDependencies": {
-    "babel-cli": "^6.10.1",
-    "babel-preset-es2015": "^6.9.0",
-    "babel-preset-jsdoc-to-assert": "^4.0.0",
-    "babel-preset-power-assert": "^1.0.0",
-    "babel-register": "^6.9.0",
-    "husky": "^0.14.3",
-    "lint-staged": "^6.0.0",
-    "mocha": "^4.0.1",
-    "power-assert": "^1.4.1",
-    "prettier": "^1.9.2",
-    "textlint": "^10.0.1",
-    "textlint-tester": "^4.0.1"
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "textlint-scripts": "^16.2.6"
   },
   "dependencies": {
     "sentence-splitter": "^5.1.2",
-    "textlint-rule-helper": "^2.0.0"
+    "textlint-rule-helper": "^2.6.0"
   },
   "prettier": {
+    "singleQuote": false,
     "printWidth": 120,
-    "tabWidth": 4
+    "tabWidth": 4,
+    "trailingComma": "none"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,css}": [
-      "prettier --write",
-      "git add"
+      "prettier --write"
     ]
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

@@ -25,14 +25,14 @@ function getFirstPhrase(node) {
     return "";
 }
 
-module.exports = function(context, options = {}) {
+module.exports = function (context, options = {}) {
     options = Object.assign({}, defaultOptions, options);
     const helper = new RuleHelper(context);
     const ignoreNodeManager = new IgnoreNodeManager();
     const { Syntax, getSource, report, RuleError } = context;
     let previousPhases = [];
     let useDuplicatedPhase = false;
-    const addUsedPhase = phase => {
+    const addUsedPhase = (phase) => {
         // Add first item
         previousPhases.unshift(phase);
         // slice by interval
@@ -61,10 +61,10 @@ module.exports = function(context, options = {}) {
                 return;
             }
             ignoreNodeManager.ignoreChildrenByTypes(node, ignoreTypes);
-            const sentences = splitAST(node).children.filter(sentence => {
+            const sentences = splitAST(node).children.filter((sentence) => {
                 return sentence.type === SentenceSplitterSyntax.Sentence;
             });
-            sentences.forEach(sentence => {
+            sentences.forEach((sentence) => {
                 const firstChild = sentence.children[0];
                 if (!firstChild) {
                     return addUsedPhase("");
@@ -84,7 +84,7 @@ module.exports = function(context, options = {}) {
                     // adjust index
                     // if  "また、[import, a.js](a.js)" then originalIndex is used.
                     // if "[import, binary-example.js](src/binary-example.js)" then  originalIndex is undefined.
-                    if (!ignoreNodeManager.isIgnored(firstChild)) {
+                    if (!ignoreNodeManager.isIgnoredIndex(firstChild.range[0])) {
                         report(firstChild, new RuleError(`Don't repeat "${phrase}" in ${options.interval} phrases`));
                     }
                     useDuplicatedPhase = false;
